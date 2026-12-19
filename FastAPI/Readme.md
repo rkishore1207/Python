@@ -34,3 +34,9 @@ entrypoint = "main:app"
 * Truthy values are True, 1, On, Yes
 * Falsy values are False, 0, Off, No
 * If we remove the default assignment from the Query parameters, then those query parameters will be treated as **Required**.
+
+#### Request Parameters
+* We have always use `Pydantic model` for Data validation.
+* It will automatically verifies the data types, optional, etc.. if not matching, then returns with **422(UnProcessable Entity)**.
+* We have to convert the **Pydantic model into Python Dict** for internal python world use. Using `model_dump()`.
+* double astreik (**) is used to spread the properties into single dict like Spread operator in Javascript.
