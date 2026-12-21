@@ -6,6 +6,12 @@ from datetime import date
 
 app = FastAPI()
 
+class Item(BaseModel):
+    name: str
+    description: str | None
+    price: float
+    tax: float | None
+
 @app.get("/")
 async def root():
     return ({"message":"Hello!"})
@@ -61,3 +67,12 @@ async def query_parameter_model(
     date_range: Annotated[DateRange, Query()] = None
 ):
     return {"filter": filter, "date_range": date_range}
+
+
+@app.post("/items")
+async def return_type(item: Item) -> Item:
+    return item
+
+@app.post("/items1", response_model = Item)
+async def response_type(item: Item) -> Any:
+    return item
