@@ -6,4 +6,4 @@ dependencies = [
     "fastapi[standard]>=0.168.1",
 ]
 [tool.fastapi]
-entrypoint = "main:app"
+entrypoint = "password_hash:app"

@@ -1,10 +1,17 @@
 from fastapi import FastAPI
 from enum import StrEnum
+from pydantic import BaseModel
 
 class ModelName(StrEnum):
     alexnet = "AlexNet"
     resnet = "ResNet"
     lenet = "lenet"
+
+class Item(BaseModel):
+    name: str
+    description: str | None = None
+    price: float
+    tax: float | None = None
 
 app = FastAPI()
 
@@ -47,3 +54,17 @@ async def get_products(product_id: int, q: str | None = None, short: bool = Fals
         product.update({"description": "Hitted by False value"})
 
     return product
+
+# Request Body
+@app.post("/items")
+async def post_items(item: Item):
+    return (item)
+
+@app.post("/items/tax/{item_id}")
+async def post_items(item_id: int, item: Item):
+    item_dict = item.model_dump()
+    if item_dict["tax"] is not None:
+        tax_with_price = item_dict["tax"] + item_dict["price"]
+        item_dict.update({"tax_with_price": tax_with_price})
+    result_item = {"item_id": item_id, **item_dict}
+    return result_item
