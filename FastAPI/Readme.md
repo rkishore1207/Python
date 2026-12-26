@@ -59,3 +59,10 @@ entrypoint = "main:app"
 ```
 
 * If we have multiple query parameters, then we can create **custom pydantic model** for Query parameters.
+
+> Dependencies in the Decorators are like a middlewares. It will execute before the endpoint actions. Eg, Logging, Authentication, Authorization, Request Validation.
+
+```
+    dependencies = Depends[some_method()] // will not pass the return value into endpoint.
+    user = Depends(some_method()) // it will pass the return value into endpoint.
+```
